@@ -1,0 +1,26 @@
+# propeller_adx.yaml
+# Метаданные АДХ винта. НЕ читаются OpenFOAM.
+# Рабочая таблица для расчёта: constant/fvModels -> propellerCurve.
+# ВАЖНО: источник таблицы в fvModels нужно подтвердить/указать.
+
+propeller:
+  working_table_location: "constant/fvModels (propellerCurve)"
+  source: "ТРЕБУЕТСЯ УТОЧНИТЬ: UIUC Propeller Database / производитель / литература"
+  source_note: >
+    Таблица J, Kt, Kq в constant/fvModels вставлена вручную.
+    Для диплома нужно зафиксировать источник. Если это UIUC —
+    указать имя винта и файл; если производитель — модель и паспорт;
+    если литература — ссылку (Stich et al. 2022; Stokkermans et al. 2019).
+  verification_case: "~/ekranoplan_project/my_propeller_working (верификация по UIUC)"
+
+  diameter_m: 0.254         # dPropeller в fvModels
+  hub_diameter_m: 0.03      # dHub в fvModels
+  n_blades: 3               # уточнить по геометрии/источнику
+  n_rps: 26.03              # 1/с (НЕ об/мин). В fvModels: n 26.03
+
+  curve:
+    J:  [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80]
+    Kt: [0.3267, 0.3112, 0.2949, 0.2777, 0.2598, 0.2410, 0.2214, 0.2010, 0.1798, 0.1577, 0.1349, 0.1112, 0.0867, 0.0614, 0.0353]
+    Kq: [0.03748, 0.03629, 0.03500, 0.03361, 0.03210, 0.03047, 0.02871, 0.02682, 0.02479, 0.02261, 0.02027, 0.01777, 0.01509, 0.01224, 0.00921]
+
+  status: "таблица есть; источник НЕ зафиксирован; propellerDisk не активируется в incompressibleVoF"

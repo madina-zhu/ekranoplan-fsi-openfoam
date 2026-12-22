@@ -1,0 +1,31 @@
+# validation_references.yaml
+# Ссылки на эталонные данные для валидации (Глава 2).
+# НЕ читаются OpenFOAM. Использовать для качественного сравнения.
+
+wing_in_ground_effect:
+  purpose: "валидация качественного тренда C_L(h/c)"
+  references:
+    - "Tremblay-Dionne et al. 2022, Frontiers in Aerospace Engineering — обзор экспериментальных данных по крылу в экранном эффекте"
+    - "Zhi et al. 2022, AIAA Journal — airfoil in proximity to water waves"
+    - "Barber & Hall 2006, Int. J. Vehicle Design — CFD + эксперимент"
+  data_file: "data/ref_wing_ge.csv (ЕСЛИ есть оцифровка; иначе — только ссылки)"
+  note: >
+    Количественная валидация требует оцифровки C_L(h/c) из литературы.
+    Если оцифровки нет — в дипломе указать качественное сравнение тренда.
+
+dam_break:
+  purpose: "валидация VOF: сохранение объёма, ограниченность alpha, эволюция поверхности"
+  references:
+    - "Koshizuka et al. 1995 — классический эксперимент damBreak"
+    - "Gamet et al. 2020, Computers & Fluids — валидация isoAdvector на bubble benchmarks"
+    - "Larsen et al. 2019, Coastal Engineering Journal — interFoam на прогрессивных волнах"
+  data_file: "data/ref_dambreak.csv (ЕСЛИ есть оцифровка; иначе — только ссылки)"
+  note: >
+    В текущей работе подтверждены: сохранение объёма, alpha в [0,1],
+    качественная эволюция поверхности. Количественное сравнение — задача будущей работы.
+
+propeller_verification:
+  purpose: "верификация АДХ винта"
+  case: "~/ekranoplan_project/my_propeller_working"
+  reference: "UIUC Propeller Database (уточнить имя винта и файл)"
+  note: "использовать как отдельный результат по винту (шаг 2 плана)"
