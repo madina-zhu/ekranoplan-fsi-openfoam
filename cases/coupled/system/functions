@@ -1,0 +1,20 @@
+forces
+{
+    type            forces;
+    libs            ("libforces.so");
+    writeControl    timeStep;
+    writeInterval   1;
+    patches         (wing);
+    rho             rho;
+    CofR            (0.25 0.30 0.26);
+    log             yes;
+}
+
+wingState
+{
+    type            rigidBodyState;
+    libs            ("librigidBodyState.so");
+    angleUnits      [deg];
+    writeControl    timeStep;
+    writeInterval   1;
+}

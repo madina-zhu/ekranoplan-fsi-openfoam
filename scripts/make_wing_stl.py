@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COORDS = ROOT / "constant" / "geometry" / "wing_coords.txt"
 OUT = ROOT / "constant" / "geometry" / "wing.stl"
 
-# Mesh occupies y in [0, 0.10]. The STL must pierce both symmetry planes.
+# Default section occupies y in [0, 0.10]. The STL must pierce both side planes.
 Y_MIN = -0.02
 Y_MAX = 0.12
 
@@ -93,7 +93,7 @@ def normal(a, b, c):
     return (nx / mag, ny / mag, nz / mag)
 
 
-def build_triangles(profile_xz: list[tuple[float, float]]):
+def build_triangles(profile_xz: list[tuple[float, float]], y_min: float, y_max: float):
     n = len(profile_xz)
     tris = []
 
@@ -101,41 +101,45 @@ def build_triangles(profile_xz: list[tuple[float, float]]):
     for i in range(n):
         x0, z0 = profile_xz[i]
         x1, z1 = profile_xz[(i + 1) % n]
-        a = (x0, Y_MIN, z0)
-        b = (x1, Y_MIN, z1)
-        c = (x1, Y_MAX, z1)
-        d = (x0, Y_MAX, z0)
+        a = (x0, y_min, z0)
+        b = (x1, y_min, z1)
+        c = (x1, y_max, z1)
+        d = (x0, y_max, z0)
         tris.append((a, b, c))
         tris.append((a, c, d))
 
     # Caps: fan from the profile centroid
     cx = sum(p[0] for p in profile_xz) / n
     cz = sum(p[1] for p in profile_xz) / n
-    c_min = (cx, Y_MIN, cz)
-    c_max = (cx, Y_MAX, cz)
+    c_min = (cx, y_min, cz)
+    c_max = (cx, y_max, cz)
     for i in range(n):
         x0, z0 = profile_xz[i]
         x1, z1 = profile_xz[(i + 1) % n]
-        # Outward normal on Y_MIN points toward -Y: reverse the fan winding.
-        tris.append((c_min, (x1, Y_MIN, z1), (x0, Y_MIN, z0)))
-        tris.append((c_max, (x0, Y_MAX, z0), (x1, Y_MAX, z1)))
+        # Outward normal on y_min points toward -Y: reverse the fan winding.
+        tris.append((c_min, (x1, y_min, z1), (x0, y_min, z0)))
+        tris.append((c_max, (x0, y_max, z0), (x1, y_max, z1)))
     return tris
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--height", type=float, default=0.10, help="gap from waterline to lowest wing point, m")
+    parser.add_argument("--ymin", type=float, default=Y_MIN)
+    parser.add_argument("--ymax", type=float, default=Y_MAX)
     parser.add_argument("--output", type=Path, default=OUT)
     args = parser.parse_args()
     if args.height <= 0:
         raise SystemExit("height must be positive")
+    if args.ymax <= args.ymin:
+        raise SystemExit("ymax must be greater than ymin")
 
     upper, lower = read_profile(COORDS)
     profile = close_profile(upper, lower)
     z_min = min(z for _x, z in profile)
     profile_xz = [(x, z - z_min + args.height) for x, z in profile]
 
-    tris = build_triangles(profile_xz)
+    tris = build_triangles(profile_xz, args.ymin, args.ymax)
     if signed_volume(tris) < 0:
         tris = [(a, c, b) for a, b, c in tris]
 
@@ -151,7 +155,7 @@ def main() -> None:
     print(
         f"wrote {args.output}  h={args.height:.4f} m  "
         f"x=[{min(xs):.4f},{max(xs):.4f}]  "
-        f"y=[{Y_MIN:.4f},{Y_MAX:.4f}]  "
+        f"y=[{args.ymin:.4f},{args.ymax:.4f}]  "
         f"z=[{min(zs):.4f},{max(zs):.4f}]  "
         f"triangles={len(tris)}"
     )

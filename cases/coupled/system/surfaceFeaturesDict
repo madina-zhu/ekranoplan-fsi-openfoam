@@ -1,0 +1,15 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      surfaceFeaturesDict;
+}
+
+surfaces ("wing.stl");
+includedAngle   150;
+
+subsetFeatures
+{
+    nonManifoldEdges yes;
+    openEdges        yes;
+}

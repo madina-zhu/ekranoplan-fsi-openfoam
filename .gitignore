@@ -8,6 +8,9 @@ constant/polyMesh/
 constant/extendedFeatureEdgeMesh/
 constant/geometry/*.eMesh
 constant/geometry/wing.stl
+cases/coupled/constant/geometry/wing.stl
+cases/coupled/constant/geometry/wing.eMesh
+cases/**/log.*
 constant/caseHeight
 postProcessing/
 processor*/
