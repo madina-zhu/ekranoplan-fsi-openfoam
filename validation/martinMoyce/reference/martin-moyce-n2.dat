@@ -1,0 +1,19 @@
+# Digitized Martin and Moyce (1952), rectangular section n^2 = 2.
+# Columns: T  Z
+# T = t * sqrt(2 g / a), Z = x / a.
+# Source of the digitized pairs: Lethe dam-break example, citing Martin and Moyce.
+# https://github.com/chaos-polymtl/lethe/blob/master/examples/multiphysics/dam-break/dam-break-2d.py
+0.00  1.00
+0.41  1.11
+0.84  1.23
+1.19  1.44
+1.43  1.67
+1.63  1.89
+1.82  2.11
+1.97  2.33
+2.20  2.56
+2.32  2.78
+2.50  3.00
+2.64  3.22
+2.82  3.44
+2.96  3.67
