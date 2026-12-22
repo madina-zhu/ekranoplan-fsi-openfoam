@@ -6,7 +6,7 @@ FoamFile
 }
 
 // Longitudinal motion only: heave along Z and pitch about Y.
-// Mass, centre of mass and inertia are debug values for the 0.10 m section.
+// Mass, centre of mass and inertia are debug values for the 1.20 m wing.
 // Replace them with measured vehicle data before a physical conclusion.
 mover
 {
@@ -31,9 +31,9 @@ mover
             parent          root;
 
             centreOfMass    (0 0 0);
-            mass            0.08;
-            inertia         (0.0010 0 0 0.0067 0 0.0067);
-            transform       (1 0 0 0 1 0 0 0 1) (0.25 0.05 0.16);
+            mass            0.96;
+            inertia         (0.0120 0 0 0.0804 0 0.0804);
+            transform       (1 0 0 0 1 0 0 0 1) (0.25 0.70 0.16);
 
             joint
             {

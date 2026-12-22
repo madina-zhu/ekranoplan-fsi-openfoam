@@ -39,4 +39,14 @@ boundaryField
         type            nutkWallFunction;
         value           uniform 0;
     }
+    sideMin
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    sideMax
+    {
+        type            calculated;
+        value           uniform 0;
+    }
 }

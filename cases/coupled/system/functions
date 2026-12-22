@@ -6,7 +6,7 @@ forces
     writeInterval   1;
     patches         (wing);
     rho             rho;
-    CofR            (0.25 0.30 0.26);
+    CofR            (0.25 0.70 0.26);
     log             yes;
 }
 

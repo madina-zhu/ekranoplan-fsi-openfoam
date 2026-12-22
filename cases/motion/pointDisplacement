@@ -39,4 +39,14 @@ boundaryField
         type            calculated;
         value           uniform (0 0 0);
     }
+    sideMin
+    {
+        type            fixedValue;
+        value           uniform (0 0 0);
+    }
+    sideMax
+    {
+        type            fixedValue;
+        value           uniform (0 0 0);
+    }
 }

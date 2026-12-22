@@ -37,4 +37,12 @@ boundaryField
     {
         type            noSlip;
     }
+    sideMin
+    {
+        type            slip;
+    }
+    sideMax
+    {
+        type            slip;
+    }
 }

@@ -20,9 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 COORDS = ROOT / "constant" / "geometry" / "wing_coords.txt"
 OUT = ROOT / "constant" / "geometry" / "wing.stl"
 
-# Default section occupies y in [0, 0.10]. The STL must pierce both side planes.
-Y_MIN = -0.02
-Y_MAX = 0.12
+# Finite wing. Tips stay inside the domain, with a gap to each side boundary.
+Y_MIN = 0.10
+Y_MAX = 1.30
 
 
 def read_profile(path: Path) -> tuple[list[tuple[float, float]], list[tuple[float, float]]]:

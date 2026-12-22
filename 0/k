@@ -41,4 +41,12 @@ boundaryField
         type            kqRWallFunction;
         value           uniform 0.00375;
     }
+    sideMin
+    {
+        type            zeroGradient;
+    }
+    sideMax
+    {
+        type            zeroGradient;
+    }
 }

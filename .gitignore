@@ -10,6 +10,8 @@ constant/geometry/*.eMesh
 constant/geometry/wing.stl
 cases/coupled/constant/geometry/wing.stl
 cases/coupled/constant/geometry/wing.eMesh
+cases/obstacle/constant/geometry/wing.stl
+cases/obstacle/constant/geometry/wing.eMesh
 cases/**/log.*
 constant/caseHeight
 postProcessing/

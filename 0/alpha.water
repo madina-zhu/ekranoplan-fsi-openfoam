@@ -40,4 +40,12 @@ boundaryField
     {
         type            zeroGradient;
     }
+    sideMin
+    {
+        type            zeroGradient;
+    }
+    sideMax
+    {
+        type            zeroGradient;
+    }
 }

@@ -5,7 +5,7 @@ FoamFile
     object      dynamicMeshDict;
 }
 
-// Debug mass for the 0.44 m wing. Not vehicle data.
+// Debug mass for the 1.20 m wing. Not vehicle data.
 mover
 {
     type            motionSolver;
@@ -29,9 +29,9 @@ mover
             parent          root;
 
             centreOfMass    (0 0 0);
-            mass            0.35;
-            inertia         (0.0044 0 0 0.0295 0 0.0295);
-            transform       (1 0 0 0 1 0 0 0 1) (0.25 0.30 0.26);
+            mass            0.96;
+            inertia         (0.0120 0 0 0.0804 0 0.0804);
+            transform       (1 0 0 0 1 0 0 0 1) (0.25 0.70 0.26);
 
             joint
             {

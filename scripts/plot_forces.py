@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RHO = 1.225
 U_INF = 5.0
 CHORD = 1.0
-SPAN = 0.10
+SPAN = 1.20
 AREF = CHORD * SPAN
 Q = 0.5 * RHO * U_INF * U_INF
 

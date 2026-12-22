@@ -10,8 +10,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPAN = 0.10
-CHORD = 1.0
+sys.path.insert(0, str(ROOT / "scripts"))
+from wing_geom import AREF, CHORD, MID_Y, Y_MAX, Y_MIN  # noqa: E402
 
 
 def main() -> None:
@@ -20,19 +20,28 @@ def main() -> None:
     args = parser.parse_args()
 
     subprocess.check_call(
-        [sys.executable, str(ROOT / "scripts" / "make_wing_stl.py"), "--height", str(args.height)]
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "make_wing_stl.py"),
+            "--height",
+            str(args.height),
+            "--ymin",
+            str(Y_MIN),
+            "--ymax",
+            str(Y_MAX),
+        ]
     )
 
-    # Quarter-chord reference point on the mid-span plane of the 2D slab.
+    # Quarter-chord reference point at mid-span.
     z_ref = args.height + 0.06
     functions = ROOT / "system" / "functions"
     text = functions.read_text()
     lines = []
     for line in text.splitlines():
         if line.strip().startswith("CofR"):
-            lines.append(f"    CofR            (0.25 {0.5 * SPAN:.4f} {z_ref:.4f});")
+            lines.append(f"    CofR            (0.25 {MID_Y:.4f} {z_ref:.4f});")
         elif line.strip().startswith("Aref"):
-            lines.append(f"    Aref            {CHORD * SPAN:.4f};")
+            lines.append(f"    Aref            {AREF:.4f};")
         else:
             lines.append(line)
     functions.write_text("\n".join(lines) + "\n")

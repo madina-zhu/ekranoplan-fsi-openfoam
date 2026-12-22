@@ -41,4 +41,12 @@ boundaryField
         type            omegaWallFunction;
         value           uniform 1.12;
     }
+    sideMin
+    {
+        type            zeroGradient;
+    }
+    sideMax
+    {
+        type            zeroGradient;
+    }
 }

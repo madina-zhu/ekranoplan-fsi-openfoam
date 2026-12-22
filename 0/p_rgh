@@ -38,4 +38,12 @@ boundaryField
         type            fixedFluxPressure;
         value           uniform 0;
     }
+    sideMin
+    {
+        type            zeroGradient;
+    }
+    sideMax
+    {
+        type            zeroGradient;
+    }
 }
