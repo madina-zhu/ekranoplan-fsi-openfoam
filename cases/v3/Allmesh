@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+cd "${0%/*}" || exit 1
+
+if [ ! -f constant/geometry/wing.stl ]; then
+    echo "wing.stl is missing" >&2
+    exit 1
+fi
+
+rm -rf constant/polyMesh constant/extendedFeatureEdgeMesh
+
+surfaceFeatures > log.surfaceFeatures 2>&1
+blockMesh > log.blockMesh 2>&1
+snappyHexMesh -overwrite > log.snappyHexMesh 2>&1
+topoSet > log.topoSet 2>&1
+checkMesh > log.checkMesh 2>&1
+tail -n 12 log.checkMesh
+grep "cellZoneSet propeller" log.topoSet || true

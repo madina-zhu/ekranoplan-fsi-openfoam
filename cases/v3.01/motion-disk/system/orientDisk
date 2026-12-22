@@ -1,0 +1,67 @@
+orientDisk
+{
+    type            coded;
+    libs            ("libutilityFunctionObjects.so");
+    name            orientDisk;
+
+    executeControl  timeStep;
+    executeInterval 1;
+    writeControl    none;
+
+    codeInclude
+    #{
+        #include "fvMeshMoversMotionSolver.H"
+        #include "rigidBodyMeshMotion.H"
+    #};
+
+    codeOptions
+    #{
+        -I$(LIB_SRC)/finiteVolume/lnInclude \
+        -I$(LIB_SRC)/fvMeshMovers/motionSolver/lnInclude \
+        -I$(LIB_SRC)/motionSolvers/lnInclude \
+        -I$(LIB_SRC)/rigidBodyMotion/rigidBodyMeshMotion/lnInclude \
+        -I$(LIB_SRC)/rigidBodyMotion/rigidBodyDynamics/lnInclude \
+        -I$(LIB_SRC)/meshTools/lnInclude
+    #};
+
+    codeLibs
+    #{
+        -lfiniteVolume \
+        -lfvMeshMoversMotionSolver \
+        -lrigidBodyMeshMotion \
+        -lrigidBodyDynamics
+    #};
+
+    codeExecute
+    #{
+        const fvMesh& mesh = this->mesh();
+        const fvMeshMovers::motionSolver& mover =
+            refCast<const fvMeshMovers::motionSolver>(mesh.mover());
+        const rigidBodyMeshMotion& motion =
+            refCast<const rigidBodyMeshMotion>(mover.motion());
+
+        const label bodyID = motion.bodyIndex("wing");
+        const tensor E = motion.X0(bodyID).E();
+        const vector n = E & vector(-1, 0, 0);
+
+        IOdictionary fvModels
+        (
+            IOobject
+            (
+                "fvModels",
+                mesh.time().constant(),
+                mesh,
+                IOobject::MUST_READ,
+                IOobject::NO_WRITE,
+                false
+            )
+        );
+        dictionary& disk = fvModels.subDict("disk");
+        const vector nOld = disk.lookup<vector>("diskNormal");
+        if (mag(n - nOld) > 1e-8)
+        {
+            disk.set("diskNormal", n);
+            fvModels.regIOobject::write();
+        }
+    #};
+}

@@ -1,0 +1,99 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+
+// Add layers to the existing v3 mesh. Do not recastellate or resnap.
+castellatedMesh false;
+snap            false;
+addLayers       true;
+
+geometry
+{
+    wing
+    {
+        type triSurfaceMesh;
+        file "wing.stl";
+    }
+}
+
+castellatedMeshControls
+{
+    maxLocalCells 200000;
+    maxGlobalCells 300000;
+    minRefinementCells 10;
+    maxLoadUnbalance 0.10;
+    nCellsBetweenLevels 2;
+    features ();
+    refinementSurfaces {}
+    resolveFeatureAngle 30;
+    refinementRegions {}
+    insidePoint (-1.0 0.70 1.50);
+    allowFreeStandingZoneFaces false;
+}
+
+snapControls
+{
+    nSmoothPatch 3;
+    tolerance 2.0;
+    nSolveIter 30;
+    nRelaxIter 5;
+    nFeatureSnapIter 10;
+    implicitFeatureSnap false;
+    explicitFeatureSnap true;
+    multiRegionFeatureSnap false;
+}
+
+addLayersControls
+{
+    // Absolute sizes. First layer is about y+ = 50 for U = 5 m/s, chord 1 m.
+    // Two layers is the smallest stack that still has an inner and outer prism.
+    relativeSizes false;
+    layers
+    {
+        wing
+        {
+            nSurfaceLayers 2;
+        }
+    }
+    expansionRatio 1.2;
+    firstLayerThickness 0.0080;
+    minThickness 0.0010;
+    nGrow 0;
+    featureAngle 60;
+    slipFeatureAngle 30;
+    nRelaxIter 5;
+    nSmoothSurfaceNormals 1;
+    nSmoothNormals 3;
+    nSmoothThickness 10;
+    maxFaceThicknessRatio 0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedianAxisAngle 90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter 50;
+}
+
+meshQualityControls
+{
+    maxNonOrtho 65;
+    maxBoundarySkewness 20;
+    maxInternalSkewness 4;
+    maxConcave 80;
+    minVol 1e-13;
+    minTetQuality 1e-15;
+    minTwist 0.02;
+    minDeterminant 0.001;
+    minFaceWeight 0.02;
+    minVolRatio 0.01;
+    nSmoothScale 4;
+    errorReduction 0.75;
+
+    relaxed
+    {
+        maxNonOrtho 75;
+    }
+}
+
+mergeTolerance 1e-6;

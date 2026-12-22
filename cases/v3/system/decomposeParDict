@@ -1,0 +1,16 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      decomposeParDict;
+}
+
+numberOfSubdomains 8;
+
+method          hierarchical;
+
+hierarchicalCoeffs
+{
+    n               (4 2 1);
+    order           xyz;
+}

@@ -23,6 +23,8 @@ OUT = ROOT / "constant" / "geometry" / "wing.stl"
 # Finite wing. Tips stay inside the domain, with a gap to each side boundary.
 Y_MIN = 0.10
 Y_MAX = 1.30
+# Span stations keep side triangles from stretching across the whole span.
+SPAN_STEP = 0.04
 
 
 def read_profile(path: Path) -> tuple[list[tuple[float, float]], list[tuple[float, float]]]:
@@ -93,32 +95,67 @@ def normal(a, b, c):
     return (nx / mag, ny / mag, nz / mag)
 
 
-def build_triangles(profile_xz: list[tuple[float, float]], y_min: float, y_max: float):
+def span_stations(y_min: float, y_max: float) -> list[float]:
+    span = y_max - y_min
+    count = max(1, int(round(span / SPAN_STEP)))
+    return [y_min + span * i / count for i in range(count + 1)]
+
+
+def _same(a: tuple[float, float], b: tuple[float, float]) -> bool:
+    return abs(a[0] - b[0]) < 1e-12 and abs(a[1] - b[1]) < 1e-12
+
+
+def cap_triangles(
+    upper: list[tuple[float, float]],
+    lower: list[tuple[float, float]],
+    y_min: float,
+    y_max: float,
+):
+    if len(upper) != len(lower):
+        raise SystemExit("upper and lower profile stations must match")
+    tris = []
+    for i in range(len(upper) - 1):
+        u0, u1 = upper[i], upper[i + 1]
+        l0, l1 = lower[i], lower[i + 1]
+        quads = []
+        if _same(u0, l0) and not _same(u1, l1):
+            quads.append((u0, u1, l1))
+        elif _same(u1, l1) and not _same(u0, l0):
+            quads.append((u0, u1, l0))
+        elif not _same(u0, l0) and not _same(u1, l1):
+            quads.append((u0, u1, l1))
+            quads.append((u0, l1, l0))
+        for a, b, c in quads:
+            # Outward normal on y_min points toward -Y: reverse the cap winding.
+            tris.append(((a[0], y_min, a[1]), (c[0], y_min, c[1]), (b[0], y_min, b[1])))
+            tris.append(((a[0], y_max, a[1]), (b[0], y_max, b[1]), (c[0], y_max, c[1])))
+    return tris
+
+
+def build_triangles(
+    profile_xz: list[tuple[float, float]],
+    upper: list[tuple[float, float]],
+    lower: list[tuple[float, float]],
+    y_min: float,
+    y_max: float,
+):
     n = len(profile_xz)
     tris = []
+    stations = span_stations(y_min, y_max)
 
-    # Side walls
-    for i in range(n):
-        x0, z0 = profile_xz[i]
-        x1, z1 = profile_xz[(i + 1) % n]
-        a = (x0, y_min, z0)
-        b = (x1, y_min, z1)
-        c = (x1, y_max, z1)
-        d = (x0, y_max, z0)
-        tris.append((a, b, c))
-        tris.append((a, c, d))
+    # Side walls, split along the span so no triangle runs from tip to tip.
+    for y0, y1 in zip(stations, stations[1:]):
+        for i in range(n):
+            x0, z0 = profile_xz[i]
+            x1, z1 = profile_xz[(i + 1) % n]
+            a = (x0, y0, z0)
+            b = (x1, y0, z1)
+            c = (x1, y1, z1)
+            d = (x0, y1, z0)
+            tris.append((a, b, c))
+            tris.append((a, c, d))
 
-    # Caps: fan from the profile centroid
-    cx = sum(p[0] for p in profile_xz) / n
-    cz = sum(p[1] for p in profile_xz) / n
-    c_min = (cx, y_min, cz)
-    c_max = (cx, y_max, cz)
-    for i in range(n):
-        x0, z0 = profile_xz[i]
-        x1, z1 = profile_xz[(i + 1) % n]
-        # Outward normal on y_min points toward -Y: reverse the fan winding.
-        tris.append((c_min, (x1, y_min, z1), (x0, y_min, z0)))
-        tris.append((c_max, (x0, y_max, z0), (x1, y_max, z1)))
+    tris.extend(cap_triangles(upper, lower, y_min, y_max))
     return tris
 
 
@@ -138,8 +175,10 @@ def main() -> None:
     profile = close_profile(upper, lower)
     z_min = min(z for _x, z in profile)
     profile_xz = [(x, z - z_min + args.height) for x, z in profile]
+    upper_xz = [(x, z - z_min + args.height) for x, z in upper]
+    lower_xz = [(x, z - z_min + args.height) for x, z in lower]
 
-    tris = build_triangles(profile_xz, args.ymin, args.ymax)
+    tris = build_triangles(profile_xz, upper_xz, lower_xz, args.ymin, args.ymax)
     if signed_volume(tris) < 0:
         tris = [(a, c, b) for a, b, c in tris]
 
