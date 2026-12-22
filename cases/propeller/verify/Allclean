@@ -1,0 +1,6 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1
+
+rm -rf constant/polyMesh postProcessing processor* dynamicCode
+rm -rf 0.[0-9]* [1-9]*
+rm -f log.*

@@ -5,27 +5,5 @@ FoamFile
     object      fvModels;
 }
 
-// Fill propellerCurve from measured or published J-Kt-Kq data
-// before enabling this model. Do not invent the curve.
-disk
-{
-    type            propellerDisk;
-    libs            ("libpropellerDisk.so");
-
-    select          cellZone;
-    cellZone        propeller;
-
-    diskNormal      (1 0 0);
-    n               0;       // rev/s, set from the operating point
-    dPropeller      0;       // m
-    dHub            0;       // m
-
-    propellerCurve
-    {
-        type        table;
-        values
-        (
-            // (J (Kt Kq))
-        );
-    }
-}
+// Working disk model for the wing case is written by the coupling step.
+// The verified open-water model is cases/propeller/verify/constant/fvModels.

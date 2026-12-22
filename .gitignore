@@ -13,6 +13,10 @@ postProcessing/
 processor*/
 dynamicCode/
 VTK/
+**/polyMesh/
+**/postProcessing/
+**/processor*/
+**/dynamicCode/
 
 # Time directories except 0
 [0-9]*.[0-9]*
