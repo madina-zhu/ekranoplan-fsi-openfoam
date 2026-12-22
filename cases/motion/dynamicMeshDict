@@ -1,0 +1,58 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      dynamicMeshDict;
+}
+
+// Longitudinal motion only: heave along Z and pitch about Y.
+// Mass, centre of mass and inertia are debug values for the 0.10 m section.
+// Replace them with measured vehicle data before a physical conclusion.
+mover
+{
+    type            motionSolver;
+    libs            ("librigidBodyMeshMotion.so");
+    motionSolver    rigidBodyMotion;
+
+    report          on;
+
+    solver
+    {
+        type Newmark;
+    }
+
+    accelerationRelaxation 0.7;
+
+    bodies
+    {
+        wing
+        {
+            type            rigidBody;
+            parent          root;
+
+            centreOfMass    (0 0 0);
+            mass            0.08;
+            inertia         (0.0010 0 0 0.0067 0 0.0067);
+            transform       (1 0 0 0 1 0 0 0 1) (0.25 0.05 0.16);
+
+            joint
+            {
+                type    composite;
+                joints
+                (
+                    {
+                        type Pz;
+                    }
+                    {
+                        type Ry;
+                    }
+                );
+            }
+
+            patches         (wing);
+            // Keep morphing inside the air gap above the waterline.
+            innerDistance   0.02;
+            outerDistance   0.06;
+        }
+    }
+}
