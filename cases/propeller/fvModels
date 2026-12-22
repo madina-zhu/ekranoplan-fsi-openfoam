@@ -1,0 +1,9 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      fvModels;
+}
+
+// Working disk model for the wing case is written by the coupling step.
+// The verified open-water model is cases/propeller/verify/constant/fvModels.

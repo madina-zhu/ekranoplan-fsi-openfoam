@@ -1,0 +1,23 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      setFieldsDict;
+}
+
+defaultFieldValues
+(
+    volScalarFieldValue alpha.water 0
+);
+
+regions
+(
+    boxToCell
+    {
+        box (-1.20 -0.01 -0.30) (2.80 0.61 0.0);
+        fieldValues
+        (
+            volScalarFieldValue alpha.water 1
+        );
+    }
+);

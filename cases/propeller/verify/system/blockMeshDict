@@ -1,0 +1,51 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+convertToMeters 1;
+
+// Open-water disk. Flow +X, disk centre at the origin, diameter 0.203 m.
+vertices
+(
+    (-0.50 -0.40 -0.40)
+    ( 1.10 -0.40 -0.40)
+    ( 1.10  0.40 -0.40)
+    (-0.50  0.40 -0.40)
+    (-0.50 -0.40  0.40)
+    ( 1.10 -0.40  0.40)
+    ( 1.10  0.40  0.40)
+    (-0.50  0.40  0.40)
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (48 28 28) simpleGrading (1 1 1)
+);
+
+boundary
+(
+    inlet
+    {
+        type patch;
+        faces ((0 4 7 3));
+    }
+    outlet
+    {
+        type patch;
+        faces ((1 2 6 5));
+    }
+    sides
+    {
+        type wall;
+        faces
+        (
+            (0 3 2 1)
+            (4 5 6 7)
+            (0 1 5 4)
+            (3 7 6 2)
+        );
+    }
+);

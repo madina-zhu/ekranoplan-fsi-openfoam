@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+cd "${0%/*}" || exit 1
+
+NP="${NP:-1}"
+
+./Allmesh
+setFields
+
+if [ "$NP" -gt 1 ]; then
+    decomposePar -force
+    mpirun -np "$NP" foamRun -parallel
+    reconstructPar -latestTime
+else
+    foamRun
+fi
+
+#------------------------------------------------------------------------------

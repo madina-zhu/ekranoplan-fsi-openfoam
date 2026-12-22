@@ -14,7 +14,15 @@ regions
 (
     boxToCell
     {
-        box (-1.0 -0.2 -0.5) (2.0 0.2 -0.05);
+        box (-2.0 -0.01 -0.40) (4.0 0.11 0.0);
+        fieldValues
+        (
+            volScalarFieldValue alpha.water 1
+        );
+    }
+    boxToFace
+    {
+        box (-2.0 -0.01 -0.40) (4.0 0.11 0.0);
         fieldValues
         (
             volScalarFieldValue alpha.water 1

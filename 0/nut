@@ -12,11 +12,31 @@ internalField   uniform 0;
 
 boundaryField
 {
-    inlet { type calculated; value $internalField; }
-    outlet { type calculated; value $internalField; }
-    bottom { type nutkWallFunction; value $internalField; }
-    top { type calculated; value $internalField; }
-    wing { type nutkWallFunction; value $internalField; }
-    front { type empty; }
-    back { type empty; }
+    #includeEtc "caseDicts/setConstraintTypes"
+
+    inlet
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    outlet
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    top
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    bottom
+    {
+        type            nutkWallFunction;
+        value           uniform 0;
+    }
+    wing
+    {
+        type            nutkWallFunction;
+        value           uniform 0;
+    }
 }

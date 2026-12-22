@@ -1,6 +1,5 @@
 FoamFile
 {
-    version     2.0;
     format      ascii;
     class       dictionary;
     object      snappyHexMeshDict;
@@ -8,29 +7,35 @@ FoamFile
 
 castellatedMesh true;
 snap            true;
-addLayers       false;
+addLayers       true;
 
 geometry
 {
     wing
     {
         type triSurfaceMesh;
-        file "wing_simple.stl";
+        file "wing.stl";
     }
 
-    waterSurface
+    wakeBox
     {
-        type            searchablePlane;
-        planeType       pointAndNormal;
-        point           (0 0 0);
-        normal          (0 0 1);
+        type searchableBox;
+        min  (-0.10 -0.01  0.02);
+        max  ( 1.80  0.11  1.40);
     }
-};
+
+    freeSurfaceBox
+    {
+        type searchableBox;
+        min  (-0.50 -0.01 -0.06);
+        max  ( 2.00  0.11  0.06);
+    }
+}
 
 castellatedMeshControls
 {
     maxLocalCells 2000000;
-    maxGlobalCells 5000000;
+    maxGlobalCells 4000000;
     minRefinementCells 10;
     maxLoadUnbalance 0.10;
     nCellsBetweenLevels 3;
@@ -39,7 +44,7 @@ castellatedMeshControls
     (
         {
             file "wing.eMesh";
-            level 2;
+            level 3;
         }
     );
 
@@ -47,7 +52,7 @@ castellatedMeshControls
     {
         wing
         {
-            level (2 2);
+            level (3 4);
             patchInfo { type wall; }
         }
     }
@@ -56,23 +61,32 @@ castellatedMeshControls
 
     refinementRegions
     {
-
+        wakeBox
+        {
+            mode inside;
+            levels ((1e15 1));
+        }
+        freeSurfaceBox
+        {
+            mode inside;
+            levels ((1e15 1));
+        }
     }
 
-    insidePoint (0.01 0 -0.4);
+    insidePoint (-1.0 0.05 1.50);
     allowFreeStandingZoneFaces false;
 }
 
 snapControls
 {
-    nSmoothPatch 5;
-    tolerance 1.0;
-    nSolveIter 500;
-    nRelaxIter 10;
-    nFeatureSnapIter 15;
-    implicitFeatureSnap true;
-    explicitFeatureSnap false;
-    multiRegionFeatureSnap true;
+    nSmoothPatch 3;
+    tolerance 2.0;
+    nSolveIter 50;
+    nRelaxIter 5;
+    nFeatureSnapIter 10;
+    implicitFeatureSnap false;
+    explicitFeatureSnap true;
+    multiRegionFeatureSnap false;
 }
 
 addLayersControls
@@ -82,16 +96,16 @@ addLayersControls
     {
         wing
         {
-            nSurfaceLayers 3;
+            nSurfaceLayers 5;
         }
     }
     expansionRatio 1.2;
-    finalLayerThickness 0.3;
+    finalLayerThickness 0.4;
     minThickness 0.1;
     nGrow 0;
     featureAngle 60;
-    slipFeatureAngle 15;
-    nRelaxIter 3;
+    slipFeatureAngle 30;
+    nRelaxIter 5;
     nSmoothSurfaceNormals 1;
     nSmoothNormals 3;
     nSmoothThickness 10;
@@ -104,13 +118,13 @@ addLayersControls
 
 meshQualityControls
 {
-    maxNonOrtho 70;
+    maxNonOrtho 65;
     maxBoundarySkewness 20;
     maxInternalSkewness 4;
     maxConcave 80;
-    minVol 1e-30;
-    minTetQuality -1;
-    minTwist 0.01;
+    minVol 1e-13;
+    minTetQuality 1e-15;
+    minTwist 0.02;
     minDeterminant 0.001;
     minFaceWeight 0.05;
     minVolRatio 0.01;
@@ -119,7 +133,7 @@ meshQualityControls
 
     relaxed
     {
-        maxNonOrtho 80;
+        maxNonOrtho 75;
     }
 }
 

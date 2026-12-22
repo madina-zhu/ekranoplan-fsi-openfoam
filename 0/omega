@@ -8,15 +8,37 @@ FoamFile
 
 dimensions      [0 0 -1 0 0 0 0];
 
-internalField   uniform 160;
+internalField   uniform 1.12;
 
 boundaryField
 {
-    inlet { type fixedValue; value $internalField; }
-    outlet { type inletOutlet; inletValue $internalField; value $internalField; }
-    bottom { type omegaWallFunction; value $internalField; }
-    top { type inletOutlet; inletValue $internalField; value $internalField; }
-    wing { type omegaWallFunction; value $internalField; }
-    front { type empty; }
-    back { type empty; }
+    #includeEtc "caseDicts/setConstraintTypes"
+
+    inlet
+    {
+        type            fixedValue;
+        value           uniform 1.12;
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 1.12;
+        value           uniform 1.12;
+    }
+    top
+    {
+        type            inletOutlet;
+        inletValue      uniform 1.12;
+        value           uniform 1.12;
+    }
+    bottom
+    {
+        type            omegaWallFunction;
+        value           uniform 1.12;
+    }
+    wing
+    {
+        type            omegaWallFunction;
+        value           uniform 1.12;
+    }
 }

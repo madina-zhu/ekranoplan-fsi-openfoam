@@ -1,0 +1,45 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      p_rgh;
+}
+
+dimensions      [1 -1 -2 0 0 0 0];
+internalField   uniform 0;
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedFluxPressure;
+        value           uniform 0;
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+    top
+    {
+        type            prghTotalPressure;
+        p0              uniform 0;
+    }
+    bottom
+    {
+        type            fixedFluxPressure;
+        value           uniform 0;
+    }
+    sideMin
+    {
+        type            zeroGradient;
+    }
+    sideMax
+    {
+        type            zeroGradient;
+    }
+    wing
+    {
+        type            fixedFluxPressure;
+        value           uniform 0;
+    }
+}

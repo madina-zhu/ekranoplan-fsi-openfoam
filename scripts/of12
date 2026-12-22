@@ -1,0 +1,18 @@
+#!/bin/sh
+# Run an OpenFOAM 12 command in the project Docker image.
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
+IMAGE="${OPENFOAM_IMAGE:-microfluidica/openfoam:12}"
+NP="${NP:-1}"
+CASE_DIR="${CASE_DIR:-.}"
+
+if [ "$#" -eq 0 ]; then
+    set -- bash
+fi
+
+exec docker run --rm \
+    -e NP="$NP" \
+    -v "$ROOT:/case" \
+    -w "/case/${CASE_DIR}" \
+    "$IMAGE" \
+    bash -lc "source /opt/openfoam12/etc/bashrc && $*"

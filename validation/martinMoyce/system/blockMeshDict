@@ -1,0 +1,55 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+convertToMeters 1;
+
+// Plain tank. Column base a = 0.1461 m, height 2a. Vertical is Y.
+vertices
+(
+    (0      0      0)
+    (0.5844 0      0)
+    (0.5844 0.5844 0)
+    (0      0.5844 0)
+    (0      0      0.01461)
+    (0.5844 0      0.01461)
+    (0.5844 0.5844 0.01461)
+    (0      0.5844 0.01461)
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (80 80 1) simpleGrading (1 1 1)
+);
+
+defaultPatch
+{
+    type empty;
+}
+
+boundary
+(
+    leftWall
+    {
+        type wall;
+        faces ((0 4 7 3));
+    }
+    rightWall
+    {
+        type wall;
+        faces ((1 2 6 5));
+    }
+    lowerWall
+    {
+        type wall;
+        faces ((0 1 5 4));
+    }
+    atmosphere
+    {
+        type patch;
+        faces ((3 7 6 2));
+    }
+);

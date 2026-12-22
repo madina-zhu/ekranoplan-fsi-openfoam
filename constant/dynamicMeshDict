@@ -1,64 +1,10 @@
-/*--------------------------------*- C++ -*----------------------------------*\
-  =========                 |
-  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
-   \\    /   O peration     |
-    \\  /    A nd           |
-     \\/     M anipulation  |
-\*---------------------------------------------------------------------------*/
 FoamFile
 {
     format      ascii;
-    class dictionary;
-    object dynamicMeshDict;
+    class       dictionary;
+    location    "constant";
+    object      dynamicMeshDict;
 }
 
-// 6DoF отключён — крыло зафиксировано
-dynamicFvMesh staticFvMesh;
-// motionSolverLibs ("librigidBodyMeshMotion.so");
-// motionSolver    rigidBodyMotion;
-
-// rigidBodyMotionCoeffs
-// {
-//     report          on;
-//     solver
-//     {
-//         type    Newmark;
-//         gamma   0.5;
-//         beta    0.25;
-//     }
-//
-//     bodies
-//     {
-//         wing
-//         {
-//             type            rigidBody;
-//             parent          root;
-//             centreOfMass    (0 0 0.15);
-//             mass            1.0;
-//             inertia         (0.05 0.05 0.02);
-//             orientation
-//             (
-//                 1 0 0
-//                 0 1 0
-//                 0 0 1
-//             );
-//         }
-//     }
-//
-//     restraints
-//     {
-//         vertical
-//         {
-//             type    linearSpring;
-//             axis    (0 0 1);
-//             stiffness 0;
-//             damping   0;
-//         }
-//         pitch
-//         {
-//             type    sphericalAngularDamper;
-//             axis    (1 0 0);
-//             damping 0;
-//         }
-//     }
-// }
+// Baseline ground-effect case keeps the wing fixed.
+dynamicFvMesh   staticFvMesh;

@@ -1,0 +1,45 @@
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+internalField   uniform (5 0 0);
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform (5 0 0);
+    }
+    outlet
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (5 0 0);
+    }
+    top
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (5 0 0);
+    }
+    bottom
+    {
+        type            noSlip;
+    }
+    sideMin
+    {
+        type            slip;
+    }
+    sideMax
+    {
+        type            slip;
+    }
+    wing
+    {
+        type            movingWallVelocity;
+        value           uniform (0 0 0);
+    }
+}

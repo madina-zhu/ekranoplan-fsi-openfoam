@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "${0%/*}" || exit 1
+
+blockMesh > log.blockMesh 2>&1
+topoSet > log.topoSet 2>&1
+foamRun > log.foamRun 2>&1
