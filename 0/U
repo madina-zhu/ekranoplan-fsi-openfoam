@@ -12,32 +12,11 @@ internalField   uniform (0 0 0);
 
 boundaryField
 {
-    inlet
-    {
-        type            fixedValue;
-        value           uniform (0 -5 0);
-    }
-
-    outlet
-    {
-        type            inletOutlet;
-        inletValue      $internalField;
-        value           $internalField;
-    }
-
-    walls
-    {
-        type            noSlip;
-    }
-
-    wing
-    {
-        type            noSlip;
-    }
-
-    "propeller.*"
-    {
-        type            movingWallVelocity;
-        value           uniform (0 0 0);
-    }
+    inlet { type fixedValue; value uniform (5 0 0); }
+    outlet { type inletOutlet; inletValue $internalField; value $internalField; }
+    bottom { type noSlip; }
+    top { type inletOutlet; inletValue $internalField; value $internalField; }
+    wing { type noSlip; }
+    front { type empty; }
+    back { type empty; }
 }

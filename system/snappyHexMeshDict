@@ -15,40 +15,32 @@ geometry
     wing
     {
         type triSurfaceMesh;
-        file "wing.stl";
+        file "wing_simple.stl";
     }
-    propeller
+
+    waterSurface
     {
-        type triSurfaceMesh;
-        file "propeller.stl";
-    }
-    innerCylinder
-    {
-        type triSurfaceMesh;
-        file "propeller-innerCylinder.obj.gz";
-    }
-    middleCylinder
-    {
-        type triSurfaceMesh;
-        file "propeller-middleCylinder.obj.gz";
-    }
-    outerCylinder
-    {
-        type triSurfaceMesh;
-        file "propeller-outerCylinder.obj.gz";
+        type            searchablePlane;
+        planeType       pointAndNormal;
+        point           (0 0 0);
+        normal          (0 0 1);
     }
 };
 
 castellatedMeshControls
 {
-    maxLocalCells 1000000;
-    maxGlobalCells 2000000;
+    maxLocalCells 2000000;
+    maxGlobalCells 5000000;
     minRefinementCells 10;
     maxLoadUnbalance 0.10;
-    nCellsBetweenLevels 2;
+    nCellsBetweenLevels 3;
 
     features
     (
+        {
+            file "wing.eMesh";
+            level 2;
+        }
     );
 
     refinementSurfaces
@@ -58,37 +50,26 @@ castellatedMeshControls
             level (2 2);
             patchInfo { type wall; }
         }
-        propeller
-        {
-            level (3 3);
-            cellZone innerCylinder;
-            faceZone innerCylinder;
-            mode inside;
-        }
     }
 
     resolveFeatureAngle 30;
 
     refinementRegions
     {
-        innerCylinder
-        {
-            mode inside;
-            level 3;
-        }
+
     }
 
-    insidePoint (0.01 -0.5 0.01);
+    insidePoint (0.01 0 -0.4);
     allowFreeStandingZoneFaces false;
 }
 
 snapControls
 {
-    nSmoothPatch 3;
-    tolerance 4.0;
-    nSolveIter 300;
-    nRelaxIter 5;
-    nFeatureSnapIter 10;
+    nSmoothPatch 5;
+    tolerance 1.0;
+    nSolveIter 500;
+    nRelaxIter 10;
+    nFeatureSnapIter 15;
     implicitFeatureSnap true;
     explicitFeatureSnap false;
     multiRegionFeatureSnap true;
@@ -97,8 +78,14 @@ snapControls
 addLayersControls
 {
     relativeSizes true;
-    layers { }
-    expansionRatio 1.0;
+    layers
+    {
+        wing
+        {
+            nSurfaceLayers 3;
+        }
+    }
+    expansionRatio 1.2;
     finalLayerThickness 0.3;
     minThickness 0.1;
     nGrow 0;
@@ -117,11 +104,11 @@ addLayersControls
 
 meshQualityControls
 {
-    maxNonOrtho 65;
+    maxNonOrtho 70;
     maxBoundarySkewness 20;
     maxInternalSkewness 4;
     maxConcave 80;
-    minVol -1e30;
+    minVol 1e-30;
     minTetQuality -1;
     minTwist 0.01;
     minDeterminant 0.001;
@@ -132,7 +119,7 @@ meshQualityControls
 
     relaxed
     {
-        maxNonOrtho 75;
+        maxNonOrtho 80;
     }
 }
 

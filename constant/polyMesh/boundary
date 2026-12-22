@@ -14,33 +14,53 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-4
+7
 (
-    walls
-    {
-        type            wall;
-        inGroups        List<word> 1(wall);
-        nFaces          1068;
-        startFace       99918;
-    }
     inlet
     {
         type            patch;
-        nFaces          150;
-        startFace       100986;
+        nFaces          800;
+        startFace       163569;
     }
     outlet
     {
         type            patch;
-        nFaces          144;
-        startFace       101136;
+        nFaces          800;
+        startFace       164369;
+    }
+    bottom
+    {
+        type            wall;
+        inGroups        List<word> 1(wall);
+        nFaces          12048;
+        startFace       165169;
+    }
+    top
+    {
+        type            patch;
+        nFaces          12414;
+        startFace       177217;
+    }
+    front
+    {
+        type            empty;
+        inGroups        List<word> 1(symmetryPlane);
+        nFaces          240;
+        startFace       189631;
+    }
+    back
+    {
+        type            empty;
+        inGroups        List<word> 1(symmetryPlane);
+        nFaces          240;
+        startFace       189871;
     }
     wing
     {
         type            wall;
         inGroups        List<word> 1(wall);
-        nFaces          1082;
-        startFace       101280;
+        nFaces          4501;
+        startFace       190111;
     }
 )
 

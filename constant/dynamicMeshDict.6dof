@@ -1,0 +1,80 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     |
+    \\  /    A nd           |
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      dynamicMeshDict;
+}
+
+// 6DoF для крыла + винт как child (вращается вместе с крылом и вокруг своей оси)
+dynamicFvMesh   dynamicMotionSolverFvMesh;
+motionSolverLibs ("librigidBodyMeshMotion.so");
+motionSolver    rigidBodyMotion;
+
+rigidBodyMotionCoeffs
+{
+    report          on;
+    solver
+    {
+        type    Newmark;
+        gamma   0.5;
+        beta    0.25;
+    }
+
+    bodies
+    {
+        wing
+        {
+            type            rigidBody;
+            parent          root;
+            centreOfMass    (0 0 0.15);   // ЦМ крыла (подставьте свою высоту)
+            mass            1.0;          // кг (подставьте реалистичную)
+            inertia         (0.05 0.05 0.02);  // kg·m^2 (подставьте реалистичный тензор)
+            orientation
+            (
+                1 0 0
+                0 1 0
+                0 0 1
+            );
+        }
+
+        propeller
+        {
+            type            rigidBody;
+            parent          wing;         // <-- винт — child крыла
+            centreOfMass    (0.2 0 0.15); // положение винта относительно крыла
+            mass            0.1;
+            inertia         (1e-3 1e-3 1e-3);
+            orientation
+            (
+                1 0 0
+                0 1 0
+                0 0 1
+            );
+        }
+    }
+
+    // Ограничения: только вертикаль (z) и тангаж (вокруг x)
+    restraints
+    {
+        vertical
+        {
+            type    linearSpring;
+            axis    (0 0 1);
+            stiffness 0;
+            damping   0;
+        }
+        pitch
+        {
+            type    sphericalAngularDamper;
+            axis    (1 0 0);
+            damping 0;
+        }
+    }
+}

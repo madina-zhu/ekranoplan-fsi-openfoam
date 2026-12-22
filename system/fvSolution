@@ -1,6 +1,5 @@
 FoamFile
 {
-    version     2.0;
     format      ascii;
     class       dictionary;
     location    "system";
@@ -11,11 +10,11 @@ solvers
 {
     "alpha.water.*"
     {
-        nAlphaCorr      1;
-        nAlphaSubCycles 2;
+        nAlphaCorr      3;
+        nAlphaSubCycles 4;
         cAlpha          1;
         MULESCorr       yes;
-        nLimiterIter    5;
+        nLimiterIter    10;
         solver          smoothSolver;
         smoother        symGaussSeidel;
         tolerance       1e-8;
@@ -24,29 +23,29 @@ solvers
 
     p_rgh
     {
-        solver          GAMG;
-        smoother        DICGaussSeidel;
+        solver          PCG;
+        preconditioner  DIC;
         tolerance       1e-6;
         relTol          0.01;
-        maxIter         50;
+        maxIter         100;
     }
 
     p_rghFinal
     {
-        solver          GAMG;
-        smoother        DICGaussSeidel;
+        solver          PCG;
+        preconditioner  DIC;
         tolerance       1e-6;
         relTol          0;
-        maxIter         50;
+        maxIter         100;
     }
 
     pcorr
     {
-        solver          GAMG;
-        smoother        DICGaussSeidel;
+        solver          PCG;
+        preconditioner  DIC;
         tolerance       1e-2;
         relTol          0;
-        maxIter         50;
+        maxIter         100;
     }
 
     U
@@ -65,7 +64,7 @@ solvers
         relTol          0;
     }
 
-    "(k|epsilon)"
+    "(k|omega)"
     {
         solver          smoothSolver;
         smoother        symGaussSeidel;
@@ -81,7 +80,7 @@ solvers
         relTol          0;
     }
 
-    epsilonFinal
+    omegaFinal
     {
         solver          smoothSolver;
         smoother        symGaussSeidel;
@@ -93,9 +92,10 @@ solvers
 PIMPLE
 {
     correctPhi          yes;
-    nOuterCorrectors    2;
-    nCorrectors         1;
-    nNonOrthogonalCorrectors 0;
+    nOuterCorrectors    3;
+    nCorrectors         2;
+    nNonOrthogonalCorrectors 5;
+    momentumPredictor   yes;
 }
 
 relaxationFactors
@@ -103,5 +103,9 @@ relaxationFactors
     equations
     {
         ".*" 1;
+    }
+    fields
+    {
+        p_rgh           0.7;
     }
 }

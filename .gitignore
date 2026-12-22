@@ -1,9 +1,9 @@
+.venv/
 0.0*
-0.01
-0.005
+0.1/
 postProcessing/
-processor*
-log.*
-*.eMesh
-*.obj.gz
-constant/polyMesh/
+VTK/
+*.log
+badFaces
+illegalFaces
+problemFaces

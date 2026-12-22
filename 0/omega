@@ -1,0 +1,22 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      omega;
+}
+
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 160;
+
+boundaryField
+{
+    inlet { type fixedValue; value $internalField; }
+    outlet { type inletOutlet; inletValue $internalField; value $internalField; }
+    bottom { type omegaWallFunction; value $internalField; }
+    top { type inletOutlet; inletValue $internalField; value $internalField; }
+    wing { type omegaWallFunction; value $internalField; }
+    front { type empty; }
+    back { type empty; }
+}

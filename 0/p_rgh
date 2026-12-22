@@ -12,25 +12,11 @@ internalField   uniform 0;
 
 boundaryField
 {
-    inlet
-    {
-        type            zeroGradient;
-    }
-    outlet
-    {
-        type            fixedValue;
-        value           $internalField;
-    }
-    walls
-    {
-        type            zeroGradient;
-    }
-    wing
-    {
-        type            zeroGradient;
-    }
-    "propeller.*"
-    {
-        type            zeroGradient;
-    }
+    inlet { type zeroGradient; }
+    outlet { type fixedValue; value $internalField; }
+    bottom { type zeroGradient; }
+    top { type totalPressure; p0 $internalField; }
+    wing { type zeroGradient; }
+    front { type empty; }
+    back { type empty; }
 }

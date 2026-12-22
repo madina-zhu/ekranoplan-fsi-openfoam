@@ -1,10 +1,3 @@
-/*--------------------------------*- C++ -*----------------------------------*\
-  =========                 |
-  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
-   \\    /   O peration     | Website:  https://openfoam.org
-    \\  /    A nd           | Version:  12
-     \\/     M anipulation  |
-\*---------------------------------------------------------------------------*/
 FoamFile
 {
     format      ascii;
@@ -12,59 +5,24 @@ FoamFile
     location    "system";
     object      controlDict;
 }
-// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 application     foamRun;
 solver          incompressibleVoF;
 
 startFrom       startTime;
-
 startTime       0;
-
 stopAt          endTime;
-
-endTime         0.01;
-
+endTime         0.1;
 deltaT          1e-5;
 writeControl    adjustableRunTime;
-writeInterval   0.005;
-
-////- For testing with moveMesh
-//deltaT          0.01;
-//writeControl    timeStep;
-//writeInterval   1;
-
+writeInterval   0.01;
 purgeWrite      0;
-
 writeFormat     binary;
-
 writePrecision  6;
-
 writeCompression off;
-
 timeFormat      general;
-
 timePrecision   6;
-
 runTimeModifiable true;
-
 adjustTimeStep  yes;
-
-maxCo           2;
-maxAlphaCo      1;
-
-functions
-{
-    forces
-    {
-        type            forces;
-        libs            ("libforces.so");
-        writeControl    timeStep;
-        writeInterval   1;
-        patches         (propeller);
-        rho             rhoInf;
-        rhoInf          1.225;
-        CofR            (0 0 0);
-    }
-}
-// ************************************************************************* //
+maxCo           0.5;
+maxAlphaCo      0.1;

@@ -1,0 +1,88 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 12-86e126a7bc4d
+Exec   : foamRun
+Date   : Dec 07 2026
+Time   : 18:32:40
+Host   : "madina-MCLF-XX"
+PID    : 3987276
+I/O    : uncollated
+Case   : /home/madina/ekranoplan_project/fsi_6dof
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+Selecting solver incompressibleVoF
+Selecting viscosity model Newtonian
+Selecting viscosity model Newtonian
+No MRF models present
+
+Courant Number mean: 8.35084e-06 max: 0.000500619
+Interface Courant Number mean: 0 max: 0
+Selecting turbulence model type RAS
+Selecting RAS turbulence model kOmegaSST
+RAS
+{
+    model           kOmegaSST;
+    turbulence      on;
+    printCoeffs     on;
+    alphaK1         0.85;
+    alphaK2         1;
+    alphaOmega1     0.5;
+    alphaOmega2     0.856;
+    gamma1          0.555556;
+    gamma2          0.44;
+    beta1           0.075;
+    beta2           0.0828;
+    betaStar        0.09;
+    a1              0.31;
+    b1              1;
+    c1              10;
+    F3              false;
+}
+
+Selecting patchDistMethod meshWave
+--> FOAM Warning : Creating fvConstraints from "system/fvOptions"
+
+Selecting finite volume constraint type rotorDisk
+
+
+--> FOAM FATAL IO ERROR: 
+Unknown fvConstraint rotorDisk
+
+Valid fvConstraints are:
+
+11
+(
+bound
+fixedTemperature
+fixedTemperatureConstraint
+fixedValue
+fixedValueConstraint
+limitMag
+limitPressure
+limitTemperature
+meanVelocityForce
+patchMeanVelocityForce
+zeroDimensionalFixedPressure
+)
+
+
+file: /home/madina/ekranoplan_project/fsi_6dof/system/fvOptions/rotorDisk1 from line 11 to line 23.
+
+    From function static Foam::autoPtr<Foam::fvConstraint> Foam::fvConstraint::New(const Foam::word&, const Foam::fvMesh&, const Foam::dictionary&)
+    in file cfdTools/general/fvConstraints/fvConstraint.C at line 128.
+
+FOAM exiting
+

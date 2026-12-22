@@ -14,13 +14,28 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-////- For testing with moveMesh
-//deltaT          0.01;
-//writeControl    timeStep;
-//writeInterval   1;
+forces
+{
+    type            forces;
+    libs            ("libforces.so");
+    writeControl    timeStep;
+    writeInterval   1;
+    patches         (wing);
+    rho             rhoInf;
+    rhoInf          1.225;
+    CofR            (0 0 0.15);
+}
 
-#includeFunc Q
-#include "surfaces"
-#include "forces"
+forcesAir
+{
+    type            forces;
+    libs            ("libforces.so");
+    writeControl    timeStep;
+    writeInterval   1;
+    patches         (wing propeller);
+    rho             rhoInf;
+    rhoInf          1.225;
+    CofR            (0 0 0.15);
+}
 
 // ************************************************************************* //
