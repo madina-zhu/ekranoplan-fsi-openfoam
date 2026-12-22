@@ -1,9 +1,26 @@
 .venv/
-0.0*
-0.1/
+__pycache__/
+*.pyc
+
+# Mesh and run products
+constant/polyMesh/
+constant/extendedFeatureEdgeMesh/
+constant/geometry/*.eMesh
+constant/geometry/wing.stl
+constant/caseHeight
 postProcessing/
+processor*/
+dynamicCode/
 VTK/
+
+# Time directories except 0
+[0-9]*.[0-9]*
+[1-9]*/
+
+log.*
 *.log
 badFaces
 illegalFaces
 problemFaces
+
+results/**/postProcessing/

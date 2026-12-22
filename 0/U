@@ -8,15 +8,33 @@ FoamFile
 
 dimensions      [0 1 -1 0 0 0 0];
 
-internalField   uniform (0 0 0);
+internalField   uniform (5 0 0);
 
 boundaryField
 {
-    inlet { type fixedValue; value uniform (5 0 0); }
-    outlet { type inletOutlet; inletValue $internalField; value $internalField; }
-    bottom { type noSlip; }
-    top { type inletOutlet; inletValue $internalField; value $internalField; }
-    wing { type noSlip; }
-    front { type empty; }
-    back { type empty; }
+    #includeEtc "caseDicts/setConstraintTypes"
+
+    inlet
+    {
+        type            fixedValue;
+        value           uniform (5 0 0);
+    }
+    outlet
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (5 0 0);
+    }
+    top
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (5 0 0);
+    }
+    bottom
+    {
+        type            noSlip;
+    }
+    wing
+    {
+        type            noSlip;
+    }
 }

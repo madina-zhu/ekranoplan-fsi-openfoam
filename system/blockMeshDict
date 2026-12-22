@@ -1,9 +1,5 @@
 /*--------------------------------*- C++ -*----------------------------------*\
-  =========                 |
-  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
-   \\    /   O peration     |
-    \\  /    A nd           |
-     \\/     M anipulation  |
+| OpenFOAM 12 case: 2D wing over water                                       |
 \*---------------------------------------------------------------------------*/
 FoamFile
 {
@@ -14,21 +10,23 @@ FoamFile
 
 convertToMeters 1;
 
+// X: streamwise, Y: span, Z: vertical, waterline at z = 0
+// front/back are symmetry planes: infinite-span section, OpenFOAM 12 snappyHexMesh needs a 3D mesh
 vertices
 (
-    (-1.0 -0.2 -0.5)
-    ( 2.0 -0.2 -0.5)
-    ( 2.0  0.2 -0.5)
-    (-1.0  0.2 -0.5)
-    (-1.0 -0.2  1.0)
-    ( 2.0 -0.2  1.0)
-    ( 2.0  0.2  1.0)
-    (-1.0  0.2  1.0)
+    (-2.0  0.00 -0.40)
+    ( 4.0  0.00 -0.40)
+    ( 4.0  0.10 -0.40)
+    (-2.0  0.10 -0.40)
+    (-2.0  0.00  2.00)
+    ( 4.0  0.00  2.00)
+    ( 4.0  0.10  2.00)
+    (-2.0  0.10  2.00)
 );
 
 blocks
 (
-    hex (0 1 2 3 4 5 6 7) (60 4 200) simpleGrading (1 1 10)
+    hex (0 1 2 3 4 5 6 7) (150 4 60) simpleGrading (1 1 1)
 );
 
 boundary
@@ -41,28 +39,26 @@ boundary
     outlet
     {
         type patch;
-        faces ((1 5 6 2));
+        faces ((1 2 6 5));
     }
     bottom
     {
         type wall;
-        faces ((0 1 5 4));
+        faces ((0 3 2 1));
     }
     top
     {
         type patch;
-        faces ((3 7 6 2));
+        faces ((4 5 6 7));
     }
     front
     {
         type symmetryPlane;
-        faces ((0 3 2 1));
+        faces ((0 1 5 4));
     }
     back
     {
         type symmetryPlane;
-        faces ((4 5 6 7));
+        faces ((3 7 6 2));
     }
 );
-
-// ************************************************************************* //

@@ -1,10 +1,3 @@
-/*--------------------------------*- C++ -*----------------------------------*\
-  =========                 |
-  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
-   \\    /   O peration     |
-    \\  /    A nd           |
-     \\/     M anipulation  |
-\*---------------------------------------------------------------------------*/
 FoamFile
 {
     format      ascii;
@@ -12,17 +5,12 @@ FoamFile
     object      surfaceFeaturesDict;
 }
 
-surfaces
-(
-    "wing.stl"
-    "propeller.stl"
-);
+surfaces ("wing.stl");
 
 includedAngle   150;
 
-trimFeatures
+subsetFeatures
 {
-    minElem         10;
+    nonManifoldEdges yes;
+    openEdges        yes;
 }
-
-// ************************************************************************* //

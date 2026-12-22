@@ -1,0 +1,32 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      dynamicMeshDict;
+}
+
+dynamicFvMesh   dynamicMotionSolverFvMesh;
+motionSolverLibs ("librigidBodyMeshMotion.so");
+motionSolver    rigidBodyMotion;
+
+rigidBodyMotionCoeffs
+{
+    report          on;
+    solver
+    {
+        type    Newmark;
+    }
+
+    bodies
+    {
+        wing
+        {
+            type            rigidBody;
+            parent          root;
+            // Replace with measured values before any run.
+            centreOfMass    (0.25 0.05 0.16);
+            mass            0;
+            inertia         (0 0 0);
+        }
+    }
+}

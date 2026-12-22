@@ -12,11 +12,30 @@ internalField   uniform 0;
 
 boundaryField
 {
-    inlet { type zeroGradient; }
-    outlet { type fixedValue; value $internalField; }
-    bottom { type zeroGradient; }
-    top { type totalPressure; p0 $internalField; }
-    wing { type zeroGradient; }
-    front { type empty; }
-    back { type empty; }
+    #includeEtc "caseDicts/setConstraintTypes"
+
+    inlet
+    {
+        type            fixedFluxPressure;
+        value           uniform 0;
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+    top
+    {
+        type            prghTotalPressure;
+        p0              uniform 0;
+    }
+    bottom
+    {
+        type            fixedFluxPressure;
+        value           uniform 0;
+    }
+    wing
+    {
+        type            fixedFluxPressure;
+        value           uniform 0;
+    }
 }
