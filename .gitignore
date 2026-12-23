@@ -4,7 +4,8 @@ __pycache__/
 docs/*.pdf
 
 # Mesh and run products
-constant/polyMesh/
+# constant/polyMesh and case polyMesh are tracked.
+# Decomposed processor meshes stay local.
 constant/extendedFeatureEdgeMesh/
 constant/geometry/*.eMesh
 constant/geometry/wing.stl
@@ -18,7 +19,6 @@ postProcessing/
 processor*/
 dynamicCode/
 VTK/
-**/polyMesh/
 **/postProcessing/
 **/processor*/
 **/dynamicCode/
