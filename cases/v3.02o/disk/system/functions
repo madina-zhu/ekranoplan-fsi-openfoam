@@ -1,0 +1,38 @@
+forces
+{
+    type            forces;
+    libs            ("libforces.so");
+    writeControl    timeStep;
+    writeInterval   10;
+    patches         (wing);
+    rho             rho;
+    CofR            (0.25 0.70 0.16);
+    log             no;
+}
+
+forceCoeffs
+{
+    type            forceCoeffs;
+    libs            ("libforces.so");
+    writeControl    timeStep;
+    writeInterval   10;
+    patches         (wing);
+    rho             rho;
+    rhoInf          1.225;
+    magUInf         5.0;
+    lRef            1.0;
+    Aref            1.2000;
+    CofR            (0.25 0.70 0.16);
+    liftDir         (0 0 1);
+    dragDir         (1 0 0);
+    pitchAxis       (0 1 0);
+    log             no;
+}
+
+yPlus
+{
+    type            yPlus;
+    libs            ("libfieldFunctionObjects.so");
+    writeControl    writeTime;
+    log             no;
+}

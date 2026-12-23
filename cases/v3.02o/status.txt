@@ -1,0 +1,9 @@
+START 2026-12-23 12:31:07 np=6 cpus=10
+CASE disk prep 12:31:07
+CASE disk solve 12:31:12
+RESUME wait running container 14:45:11
+DONE disk 15:40:07
+CASE nodisk prep 15:40:07
+CASE nodisk solve 15:40:12
+DONE nodisk 17:01:02
+ALL_DONE 2026-12-23 17:01:02

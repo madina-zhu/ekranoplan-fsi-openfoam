@@ -1,0 +1,11 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      decomposeParDict;
+}
+
+// 6 MPI-рангов под 6 производительных P-ядер M3 Pro (без ожидания медленных E-ядер на барьерах).
+numberOfSubdomains 6;
+
+method          scotch;
