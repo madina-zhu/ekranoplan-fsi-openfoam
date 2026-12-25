@@ -1,0 +1,4 @@
+START 2026-12-25 13:12:39 np=8 cpus=10 limit_h=36
+CASE motion-disk prep 13:12:39
+CASE motion-disk solve 13:12:45
+STOP motion-disk user 2026-12-25 13:42:54 lift below weight at 0.56 kg

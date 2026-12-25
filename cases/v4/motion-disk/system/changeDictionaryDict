@@ -1,0 +1,18 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      changeDictionaryDict;
+}
+
+U
+{
+    boundaryField
+    {
+        wing
+        {
+            type            movingWallVelocity;
+            value           uniform (0 0 0);
+        }
+    }
+}

@@ -2,17 +2,19 @@
 """Build a closed wing STL in the flight coordinate system.
 
 Source profile points are stored as (chord, thickness, 0) in wing_coords.txt.
-The generated surface uses:
+Default profile is NACA 4412. The generated surface uses:
   X: chord, positive downstream
   Y: span
   Z: vertical, positive up
 
-The lowest point of the profile is placed at z = height above the waterline z = 0.
+Positive --alpha is nose-up about the quarter-chord. After rotation the
+lowest point of the profile is placed at z = height above the waterline z = 0.
 """
 
 from __future__ import annotations
 
 import argparse
+import math
 from pathlib import Path
 
 
@@ -25,14 +27,16 @@ Y_MIN = 0.10
 Y_MAX = 1.30
 # Span stations keep side triangles from stretching across the whole span.
 SPAN_STEP = 0.04
+# Pitch rotation centre on the chord line, fraction of chord from the LE.
+PITCH_X = 0.25
 
 
 def read_profile(path: Path) -> tuple[list[tuple[float, float]], list[tuple[float, float]]]:
     blocks: list[list[tuple[float, float]]] = [[]]
     for raw in path.read_text().splitlines():
         line = raw.strip()
-        if not line:
-            if blocks[-1]:
+        if not line or line.startswith("#"):
+            if not line and blocks[-1]:
                 blocks.append([])
             continue
         x, y, _z = (float(v) for v in line.strip("()").split())
@@ -42,6 +46,51 @@ def read_profile(path: Path) -> tuple[list[tuple[float, float]], list[tuple[floa
         raise SystemExit(f"expected upper and lower profile blocks in {path}")
     upper, lower = blocks
     return upper, lower
+
+
+def pitch_point(x: float, z: float, alpha_deg: float, xc: float, zc: float) -> tuple[float, float]:
+    """Nose-up pitch about (xc, zc). Freestream is +X."""
+    a = math.radians(alpha_deg)
+    xr = x - xc
+    zr = z - zc
+    return (
+        xc + xr * math.cos(a) + zr * math.sin(a),
+        zc - xr * math.sin(a) + zr * math.cos(a),
+    )
+
+
+def place_profile(
+    upper: list[tuple[float, float]],
+    lower: list[tuple[float, float]],
+    height: float,
+    alpha_deg: float,
+) -> tuple[list[tuple[float, float]], list[tuple[float, float]], list[tuple[float, float]], float, float]:
+    if len(upper) != len(lower):
+        raise SystemExit("upper and lower profile stations must match")
+
+    def height_at(stations: list[tuple[float, float]], x_ref: float) -> float:
+        if x_ref <= stations[0][0]:
+            return stations[0][1]
+        if x_ref >= stations[-1][0]:
+            return stations[-1][1]
+        for (x0, z0), (x1, z1) in zip(stations, stations[1:]):
+            if x0 <= x_ref <= x1:
+                t = 0.0 if x1 == x0 else (x_ref - x0) / (x1 - x0)
+                return z0 + t * (z1 - z0)
+        raise SystemExit(f"could not interpolate profile height at x={x_ref}")
+
+    # Mean surface height at the quarter-chord of the source section.
+    zc = 0.5 * (height_at(upper, PITCH_X) + height_at(lower, PITCH_X))
+    upper_r = [pitch_point(x, z, alpha_deg, PITCH_X, zc) for x, z in upper]
+    lower_r = [pitch_point(x, z, alpha_deg, PITCH_X, zc) for x, z in lower]
+    profile_r = close_profile(upper_r, lower_r)
+    z_min = min(z for _x, z in profile_r)
+    shift = height - z_min
+    upper_xz = [(x, z + shift) for x, z in upper_r]
+    lower_xz = [(x, z + shift) for x, z in lower_r]
+    profile_xz = [(x, z + shift) for x, z in profile_r]
+    pitch_z = zc + shift
+    return profile_xz, upper_xz, lower_xz, PITCH_X, pitch_z
 
 
 def close_profile(
@@ -162,6 +211,12 @@ def build_triangles(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--height", type=float, default=0.10, help="gap from waterline to lowest wing point, m")
+    parser.add_argument(
+        "--alpha",
+        type=float,
+        default=0.0,
+        help="angle of attack, deg, nose-up positive about the quarter-chord",
+    )
     parser.add_argument("--ymin", type=float, default=Y_MIN)
     parser.add_argument("--ymax", type=float, default=Y_MAX)
     parser.add_argument("--output", type=Path, default=OUT)
@@ -172,11 +227,9 @@ def main() -> None:
         raise SystemExit("ymax must be greater than ymin")
 
     upper, lower = read_profile(COORDS)
-    profile = close_profile(upper, lower)
-    z_min = min(z for _x, z in profile)
-    profile_xz = [(x, z - z_min + args.height) for x, z in profile]
-    upper_xz = [(x, z - z_min + args.height) for x, z in upper]
-    lower_xz = [(x, z - z_min + args.height) for x, z in lower]
+    profile_xz, upper_xz, lower_xz, pitch_x, pitch_z = place_profile(
+        upper, lower, args.height, args.alpha
+    )
 
     tris = build_triangles(profile_xz, upper_xz, lower_xz, args.ymin, args.ymax)
     if signed_volume(tris) < 0:
@@ -192,7 +245,8 @@ def main() -> None:
     xs = [p[0] for p in profile_xz]
     zs = [p[1] for p in profile_xz]
     print(
-        f"wrote {args.output}  h={args.height:.4f} m  "
+        f"wrote {args.output}  h={args.height:.4f} m  alpha={args.alpha:.3f} deg  "
+        f"CofR=({pitch_x:.4f},{0.5 * (args.ymin + args.ymax):.4f},{pitch_z:.4f})  "
         f"x=[{min(xs):.4f},{max(xs):.4f}]  "
         f"y=[{args.ymin:.4f},{args.ymax:.4f}]  "
         f"z=[{min(zs):.4f},{max(zs):.4f}]  "

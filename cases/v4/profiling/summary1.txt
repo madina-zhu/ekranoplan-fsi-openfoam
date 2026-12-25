@@ -1,0 +1,8 @@
+variant          s/step pcorr/st p_rgh/st    steps   cont_local
+base               9.11     40.6     15.2       23    2.446e-09
+static             4.16      0.0     14.9       22    2.188e-09
+noMoveOuter        6.86     20.7     15.2       23    2.486e-09
+noCorrPhi          6.10      0.0     15.4       23    2.456e-09
+nonOrth0           7.57     30.2      9.0       23    9.750e-09
+outer1             5.10     20.9      7.7       23    2.399e-09
+pcorrLoose         7.50     19.9     15.1       23    2.472e-09

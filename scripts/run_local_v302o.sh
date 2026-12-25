@@ -16,7 +16,7 @@ cd "$ROOT"
 IMAGE="${OPENFOAM_IMAGE:-microfluidica/openfoam:12}"
 NP="${NP:-6}"
 CPUS="${CPUS:-10}"
-BASE="cases/v3.02o"
+BASE="${BASE:-cases/v3.02o}"
 STATUS="$BASE/status.txt"
 
 CASES="${CASES:-disk nodisk}"

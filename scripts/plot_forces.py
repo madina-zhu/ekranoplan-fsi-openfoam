@@ -11,7 +11,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 RHO = 1.225
-U_INF = 5.0
+U_INF = 20.578  # 40 kn
 CHORD = 1.0
 SPAN = 1.20
 AREF = CHORD * SPAN

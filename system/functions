@@ -6,7 +6,7 @@ forces
     writeInterval   1;
     patches         (wing);
     rho             rho;
-    CofR            (0.25 0.7000 0.1600);
+    CofR            (0.2500 0.7000 0.1617);
     log             yes;
 }
 
@@ -22,7 +22,7 @@ forceCoeffs
     magUInf         5.0;
     lRef            1.0;
     Aref            1.2000;
-    CofR            (0.25 0.7000 0.1600);
+    CofR            (0.2500 0.7000 0.1617);
     liftDir         (0 0 1);
     dragDir         (1 0 0);
     pitchAxis       (0 1 0);

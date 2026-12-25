@@ -1,0 +1,68 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      dynamicMeshDict;
+}
+
+// Heave and pitch, released from the v3.02o field at 2 s.
+// Debug mass for the 1.20 m wing. Not vehicle data.
+// innerDistance covers the propeller disk: its farthest sample is 0.19 m from the wing.
+// At h = 0.10 m this band crosses the free surface.
+mover
+{
+    type            motionSolver;
+    libs            ("librigidBodyMeshMotion.so");
+    motionSolver    rigidBodyMotion;
+
+    report          on;
+
+    solver
+    {
+        type Newmark;
+    }
+
+    accelerationRelaxation 0.3;
+    accelerationDamping 0.9;
+
+    // Soft release from the fixed-wing field. Gravity and wing force
+    // grow from 0 to 1 over 0.05 s after t = 2 s.
+    ramp
+    {
+        type        linearRamp;
+        start       2;
+        duration    0.05;
+    }
+
+    bodies
+    {
+        wing
+        {
+            type            rigidBody;
+            parent          root;
+
+            centreOfMass    (0 0 0);
+            mass            0.96;
+            inertia         (0.0120 0 0 0.0804 0 0.0804);
+            transform       (1 0 0 0 1 0 0 0 1) (0.25 0.70 0.16);
+
+            joint
+            {
+                type    composite;
+                joints
+                (
+                    {
+                        type Pz;
+                    }
+                    {
+                        type Ry;
+                    }
+                );
+            }
+
+            patches         (wing);
+            innerDistance   0.21;
+            outerDistance   0.28;
+        }
+    }
+}

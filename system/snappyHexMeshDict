@@ -30,21 +30,56 @@ geometry
         min  (-0.50 -0.01 -0.06);
         max  ( 2.00  1.41  0.06);
     }
+
+    gapBox
+    {
+        type searchableBox;
+        min  (-0.0510  0.08 -0.0100);
+        max  (1.1483  1.32  0.1200);
+    }
+
+    leadingEdgeBox
+    {
+        type searchableBox;
+        min  (-0.0210  0.08  0.0908);
+        max  (0.0790  1.32  0.2031);
+    }
+
+    trailingEdgeBox
+    {
+        type searchableBox;
+        min  (0.9183  0.08  0.0850);
+        max  (1.0383  1.32  0.1451);
+    }
+
+    tipMinBox
+    {
+        type searchableBox;
+        min  (0.8983  0.08  0.0850);
+        max  (1.0383  0.14  0.1601);
+    }
+
+    tipMaxBox
+    {
+        type searchableBox;
+        min  (0.8983  1.26  0.0850);
+        max  (1.0383  1.32  0.1601);
+    }
 }
 
 castellatedMeshControls
 {
-    maxLocalCells 2000000;
-    maxGlobalCells 4000000;
+    maxLocalCells 800000;
+    maxGlobalCells 1200000;
     minRefinementCells 10;
     maxLoadUnbalance 0.10;
-    nCellsBetweenLevels 3;
+    nCellsBetweenLevels 2;
 
     features
     (
         {
             file "wing.eMesh";
-            level 3;
+            level 4;
         }
     );
 
@@ -52,6 +87,7 @@ castellatedMeshControls
     {
         wing
         {
+            // Flat mid-surface stays at 3. Curvature above resolveFeatureAngle goes to 4.
             level (3 4);
             patchInfo { type wall; }
         }
@@ -70,6 +106,31 @@ castellatedMeshControls
         {
             mode inside;
             levels ((1e15 1));
+        }
+        gapBox
+        {
+            mode inside;
+            levels ((1e15 2));
+        }
+        leadingEdgeBox
+        {
+            mode inside;
+            levels ((1e15 4));
+        }
+        trailingEdgeBox
+        {
+            mode inside;
+            levels ((1e15 4));
+        }
+        tipMinBox
+        {
+            mode inside;
+            levels ((1e15 4));
+        }
+        tipMaxBox
+        {
+            mode inside;
+            levels ((1e15 4));
         }
     }
 
@@ -96,7 +157,7 @@ addLayersControls
     {
         wing
         {
-            nSurfaceLayers 5;
+            nSurfaceLayers 3;
         }
     }
     expansionRatio 1.2;

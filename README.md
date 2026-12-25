@@ -10,7 +10,7 @@
 - свободная поверхность: `z = 0`
 - высота `h` — зазор от воды до нижней точки профиля
 
-Хорда `c = 1 м`. Размах `b = 1.20 м`, концы крыла на `y = 0.10` и `y = 1.30`. Область по `Y` идёт от `0` до `1.40 м`. Скорость набегающего потока `5 м/с`. Расчёт идёт в системе крыла: воздух и вода на входе движутся со скоростью `5 м/с`.
+Хорда `c = 1 м`. Размах `b = 1.20 м`, концы крыла на `y = 0.10` и `y = 1.30`. Область по `Y` идёт от `0` до `1.40 м`. Профиль — NACA 4412. Скорость набегающего потока `5 м/с` (`≈ 9.7 уз`): отладочное значение для устойчивости шага и короткого счёта, не крейсерская скорость экраноплана. Расчёт идёт в системе крыла: воздух и вода на входе движутся со скоростью `5 м/с`. Угол атаки задаётся при подготовке кейса, например `python3 scripts/prepare_case.py --height 0.10 --alpha 2`.
 
 Почему сечение `0.10 м` заменено этим размахом: `docs/brief-parametrov.md`.
 
@@ -20,7 +20,7 @@
 
 ```bash
 ./scripts/mesh_case.sh 0.10
-NP=4 ./scripts/of12 ./Allrun
+NP=8 ./scripts/of12 ./Allrun
 ```
 
 `Allrun` заново строит сетку. Если сетка уже собрана, достаточно:
@@ -51,7 +51,7 @@ foamRun
 ```bash
 for h in 0.05 0.10 0.15 1.00; do
   ./scripts/mesh_case.sh "$h"
-  NP=4 ./scripts/of12 "setFields && decomposePar -force && mpirun -np 4 foamRun -parallel && reconstructPar -latestTime"
+  NP=8 ./scripts/of12 "setFields && decomposePar -force && mpirun -np 8 foamRun -parallel && reconstructPar -latestTime"
   mkdir -p "results/h_$h"
   cp -r postProcessing "results/h_$h/"
   cp constant/caseHeight "results/h_$h/"
@@ -73,7 +73,7 @@ python3 scripts/plot_forces.py results/h_0.05 results/h_0.10 results/h_0.15 resu
 
 `Allmesh` строит фон `blockMesh`, врезает крыло через `snappyHexMesh` и вызывает `checkMesh`. STL крыла генерируется из `constant/geometry/wing_coords.txt`.
 
-На сетке `h = 0.10` около 682 тысяч ячеек. `checkMesh` отмечает skewness, плохие face tets и вогнутые ячейки после `snappyHexMesh`.
+Сетка v2 держит плоскую середину крыла на уровне 3 и измельчает кривизну, переднюю и заднюю кромки, законцовки и зазор до воды узкими областями. На крыле 3 слоя. Параллельный счёт идёт на 8 процессах, чтобы часть ядер осталась системе. `checkMesh` по-прежнему может отметить вогнутые ячейки после `snappyHexMesh`.
 
 ## Ограничения
 
