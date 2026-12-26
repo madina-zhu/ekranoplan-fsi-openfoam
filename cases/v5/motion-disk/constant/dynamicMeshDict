@@ -1,0 +1,86 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      dynamicMeshDict;
+}
+
+// v5: v4 wing plus a pitch-dependent tail force. The tail is not meshed.
+// Tail point is 1.75 m behind the centre of mass, at z = 0.80 m.
+// area 0.30 m2 and liftSlope 4 1/rad are model assumptions, not measured data.
+// incidence and mass come from the fixed-wing My and Fz at 40 kn.
+mover
+{
+    type            motionSolver;
+    libs            ("librigidBodyMeshMotion.so" "libtailPitchForce.so");
+    motionSolver    rigidBodyMotion;
+
+    report          on;
+
+    solver
+    {
+        type Newmark;
+    }
+
+    accelerationRelaxation 0.3;
+    accelerationDamping 0.9;
+
+    ramp
+    {
+        type        linearRamp;
+        start       0.3;
+        duration    0.05;
+    }
+
+    bodies
+    {
+        wing
+        {
+            type            rigidBody;
+            parent          root;
+
+            centreOfMass    (0 0 0);
+            mass            11.639;
+            inertia         (0.14549 0 0 0.97478 0 0.97478);
+            transform       (1 0 0 0 1 0 0 0 1) (0.25 0.70 0.1617);
+
+            joint
+            {
+                type    composite;
+                joints
+                (
+                    {
+                        type Pz;
+                    }
+                    {
+                        type Ry;
+                    }
+                );
+            }
+
+            patches         (wing);
+            innerDistance   0.21;
+            outerDistance   0.28;
+        }
+    }
+
+    restraints
+    {
+        tail
+        {
+            type            tailPitchForce;
+            body            wing;
+            refAttachmentPt (2.0 0.70 0.80);
+            pitchDof        1;
+            positivePitchIsNoseUp yes;
+            rho             1.225;
+            U               20.578;
+            area            0.30;
+            liftSlope       4.0;
+            alpha0          0.0349066;
+            incidence       0.0927817;
+            rampStart       0.3;
+            rampDuration    0.05;
+        }
+    }
+}

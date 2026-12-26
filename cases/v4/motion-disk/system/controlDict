@@ -11,7 +11,7 @@ solver          incompressibleVoF;
 startFrom       startTime;
 startTime       0.3;
 stopAt          endTime;
-endTime         1.3;
+endTime         0.8;
 deltaT          1e-4;
 
 writeControl    adjustableRunTime;

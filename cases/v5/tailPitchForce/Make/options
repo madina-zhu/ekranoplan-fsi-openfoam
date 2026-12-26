@@ -1,0 +1,10 @@
+EXE_INC = \
+    -I$(LIB_SRC)/rigidBodyMotion/rigidBodyDynamics/lnInclude \
+    -I$(LIB_SRC)/rigidBodyMotion/rigidBodyMeshMotion/lnInclude \
+    -I$(LIB_SRC)/finiteVolume/lnInclude \
+    -I$(LIB_SRC)/meshTools/lnInclude
+
+LIB_LIBS = \
+    -lrigidBodyDynamics \
+    -lfiniteVolume \
+    -lmeshTools

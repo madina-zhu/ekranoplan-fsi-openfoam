@@ -5,8 +5,8 @@ FoamFile
     object      dynamicMeshDict;
 }
 
-// Heave and pitch, released from the v3.02o field at 2 s.
-// Mass 0.36 kg matches the fixed-wing lift 3.52 N at g = 9.81. Not vehicle data.
+// Heave and pitch, released from the v4/nodisk field at 0.3 s (40 kn, NACA 4412, alpha = 2 deg).
+// Mass 12.04 kg matches the fixed-wing lift 118.1 N at g = 9.81. Not vehicle data.
 // Same morphing band as motion-disk. Mass differs because the fixed-wing lift differs.
 mover
 {
@@ -41,9 +41,9 @@ mover
             parent          root;
 
             centreOfMass    (0 0 0);
-            // Set from the fixed-wing Fz at 40 kn before the run.
-            mass            MASS_FROM_FIXED;
-            inertia         INERTIA_FROM_MASS;
+            // Matched to fixed-wing Fz = 118.1 N (t = 0.25..0.30 s) at 40 kn.
+            mass            12.04;
+            inertia         (0.1505 0 0 1.0083 0 1.0083);
             transform       (1 0 0 0 1 0 0 0 1) (0.25 0.70 0.1617);
 
             joint
