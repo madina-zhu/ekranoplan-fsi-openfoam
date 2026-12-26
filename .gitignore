@@ -34,3 +34,9 @@ illegalFaces
 problemFaces
 
 results/**/postProcessing/
+
+# Saved calculation results: fields, force histories and solver logs
+!cases/v4/results/
+!cases/v4/results/**
+!cases/v5/results/
+!cases/v5/results/**
